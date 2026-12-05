@@ -9,7 +9,7 @@ package com.utn.banco.modelo;
  * @author Aaron Diaz
  */
 public enum TipoOperacion {
-    DEPSOSITO("Depósito"),
+    DEPOSITO("Depósito"),
     RETIRO("Retiro"),
     TRANSFERENCIA("Transferencia");
     
