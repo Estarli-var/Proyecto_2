@@ -91,8 +91,8 @@ public class BancoService {
             dao.Acreditar(Con, Destino, Monto);
         }
 
-        String Detalle = Tipo.getEtiqueta() + " de " + MonedaUtil.formatear(Monto)
-                + " aplicado correctamente.";
+        String Detalle = "Operación aplicada: " + Tipo.getEtiqueta() + " de " + MonedaUtil.formatear(Monto)
+                + ".";
         dao.RegistrarMovimiento(Con, Origen, Destino, Tipo, Monto, "APLICADO", Detalle);
         Con.commit();
         return new ResultadoOperacion(ResultadoTipo.APLICADO, Detalle);
