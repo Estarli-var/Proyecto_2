@@ -12,6 +12,7 @@ import com.utn.banco.modelo.SolicitudOperacion;
 import com.utn.banco.modelo.TipoOperacion;
 import com.utn.banco.servicio.BancoService;
 import com.utn.banco.servicio.ProcesamientoListener;
+import com.utn.banco.servicio.ProcesadorHilosService;
 import com.utn.banco.util.BancoException;
 import com.utn.banco.util.MonedaUtil;
 import java.math.BigDecimal;
@@ -23,6 +24,7 @@ import java.util.List;
  */
 public class OperacionController {
     
+    private final ProcesadorHilosService Proce = new ProcesadorHilosService();
     private final BancoService Servi = new BancoService();
     private final List<SolicitudOperacion> Soli = new ArrayList<>();
     private int Consecutivo = 0;
@@ -101,5 +103,20 @@ public class OperacionController {
         Cuen.setEstado("ACTIVA");
         return Cuen;
     }
-    
+    /** Valida la cola y arranca los dos hilos. El servicio avisa al listener. */
+    public void iniciarProcesamiento(boolean UsarLatch, ProcesamientoListener Listener) throws BancoException {
+        List<SolicitudOperacion> Pendientes = new ArrayList<>();
+        for (SolicitudOperacion Solici : Soli) {
+            if (Solici.getEstado() == EstadoSolicitud.PENDIENTE) {
+                Pendientes.add(Solici);
+            }
+        }
+        if (Pendientes.isEmpty()) {
+            throw new BancoException("No hay solicitudes pendientes para procesar.");
+        }
+        if (UsarLatch && Pendientes.size() != 2) {
+            throw new BancoException("Con el latch debe haber exactamente 2 solicitudes pendientes.");
+        }
+        Proce.iniciar(Pendientes, UsarLatch, Listener);
+    }
 }
