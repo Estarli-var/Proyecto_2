@@ -21,15 +21,19 @@ public class ClienteController {
     private final ClienteDAO dao = new ClienteDAO();
 
     // Consultar clientes
-    public List<Cliente> listar(String Filtro) throws BancoException, SQLException {
+        public List<Cliente> listar(String Filtro) throws BancoException {
 
-        try {
-            return dao.listar(Filtro);
+            try {
 
-        } catch (SQLException e) {
-            throw new BancoException(ErrorSqlUtil.traducir(e), e);
+                return dao.listar(Filtro);
+
+            } catch (SQLException e) {
+
+                throw new BancoException(
+                        ErrorSqlUtil.traducir(e), e
+                );
+            }
         }
-    }
 
     // para Registrar un cliente
     public void Registrar(Cliente Cliente) throws BancoException {

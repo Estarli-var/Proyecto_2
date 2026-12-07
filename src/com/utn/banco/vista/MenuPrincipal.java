@@ -1,6 +1,6 @@
 
 package com.utn.banco.vista;
-import com.utn.banco.config.ConexionBD;
+
 /**
  *
  * @author estar
@@ -14,8 +14,42 @@ public class MenuPrincipal extends javax.swing.JFrame {
      */
     public MenuPrincipal() {
         initComponents();
+        configurarTarjetaClientes();
 
     }
+
+private void configurarTarjetaClientes() {
+
+    java.awt.event.MouseAdapter evento =
+            new java.awt.event.MouseAdapter() {
+
+        @Override
+        public void mouseClicked(
+                java.awt.event.MouseEvent evt) {
+
+            pnlClientesMouseClicked(evt);
+        }
+    };
+
+    // Registrar el evento en el panel
+    pnlClientes.addMouseListener(evento);
+
+    // Registrar el evento en los componentes internos
+    lblIconoCliente.addMouseListener(evento);
+    lblTituloClientes.addMouseListener(evento);
+    lblDescripcionClientes.addMouseListener(evento);
+
+    // Cambiar el cursor al pasar sobre la tarjeta
+    java.awt.Cursor cursor =
+            new java.awt.Cursor(
+                    java.awt.Cursor.HAND_CURSOR
+            );
+
+    pnlClientes.setCursor(cursor);
+    lblIconoCliente.setCursor(cursor);
+    lblTituloClientes.setCursor(cursor);
+    lblDescripcionClientes.setCursor(cursor);
+}
 
 
 
@@ -307,14 +341,30 @@ public class MenuPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
-        javax.swing.JDialog ventana = new javax.swing.JDialog(this, "Operaciones", true);
 
-        ventana.setContentPane(new PanelOperaciones());
-        ventana.setDefaultCloseOperation(javax.swing.JDialog.DISPOSE_ON_CLOSE);
-        ventana.pack();
-        ventana.setLocationRelativeTo(this);
-        ventana.setVisible(true);
+  private void abrirVentanaModal(
+        String titulo,
+        javax.swing.JPanel panel) {
+
+    javax.swing.JDialog ventana =
+            new javax.swing.JDialog(this, titulo, true);
+
+    ventana.setContentPane(panel);
+
+    ventana.setDefaultCloseOperation(
+            javax.swing.JDialog.DISPOSE_ON_CLOSE
+    );
+
+    ventana.pack();
+    ventana.setLocationRelativeTo(this);
+    ventana.setVisible(true);
+}
+
+    private void pnlClientesMouseClicked(java.awt.event.MouseEvent evt) {
+        abrirVentanaModal("Operaciones",new PanelClientes());
+    }
+    private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
+        abrirVentanaModal("Gestión de clientes",new PanelOperaciones());
     }//GEN-LAST:event_pnlOperacionesMouseClicked
 
     /**

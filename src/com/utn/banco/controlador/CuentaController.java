@@ -4,46 +4,107 @@
  */
 
 package com.utn.banco.controlador;
-import com.utn.banco.modelo.Cliente;
+import com.utn.banco.dao.CuentaDAO;
+import com.utn.banco.dao.ClienteDAO;
 import com.utn.banco.modelo.Cuenta;
+import com.utn.banco.modelo.Cliente;
 import com.utn.banco.util.BancoException;
-import java.math.BigDecimal;
-import java.util.ArrayList;
+import com.utn.banco.util.ErrorSqlUtil;
+import java.sql.SQLException;
 import java.util.List;
-import java.util.UUID;
 /**
  *
  * @author Aaron Diaz
  */
 public class CuentaController {
-    public List<Cliente> listarClientes() {
-        List<Cliente> Lista = new ArrayList<>();
-        Lista.add(new Cliente(1, "1001", "Cliente de prueba A", "8888-0001", "a@prueba.com"));
-        Lista.add(new Cliente(2, "1002", "Cliente de prueba B", "8888-0002", "b@prueba.com"));
-        return Lista;
+ private final CuentaDAO cuentaDAO = new CuentaDAO();
+ private final ClienteDAO clienteDAO = new ClienteDAO();
+
+    // Consultar los clientes disponibles
+    public List<Cliente> listarClientes()
+            throws BancoException {
+
+        try {
+            return clienteDAO.listar("");
+
+        } catch (SQLException e) {
+
+            throw new BancoException(
+                    ErrorSqlUtil.traducir(e), e
+            );
+        }
     }
-    
-    /** ESQUELETO: dos cuentas de prueba. */
-    public List<Cuenta> listar(Integer IdCliente) {
-        List<Cuenta> Lista = new ArrayList<>();
-        Lista.add(CuentaDePrueba(1, 1, "Cliente de prueba A"));
-        Lista.add(CuentaDePrueba(2, 2, "Cliente de prueba B"));
-        return Lista;
-    }  
-    
-    public String crearCuenta(int IdCliente) throws BancoException {
-        return UUID.randomUUID().toString();
+
+    // Consultar todas las cuentas o filtrar por cliente
+    public List<Cuenta> listar(Integer idCliente)
+            throws BancoException {
+
+        if (idCliente != null && idCliente <= 0) {
+            throw new BancoException(
+                    "El cliente seleccionado no es válido."
+            );
+        }
+
+        try {
+            return cuentaDAO.listar(idCliente);
+
+        } catch (SQLException e) {
+
+            throw new BancoException(
+                    ErrorSqlUtil.traducir(e), e
+            );
+        }
     }
-    
-    private Cuenta CuentaDePrueba(int IdCuenta, int IdCliente, String Propietario) {
-        Cuenta Cuen = new Cuenta();
-        Cuen.setIdCuenta(IdCuenta);
-        Cuen.setIdCliente(IdCliente);
-        Cuen.setNumeroCuenta(UUID.randomUUID().toString());
-        Cuen.setSaldo(new BigDecimal("0.00"));
-        Cuen.setEstado("ACTIVA");
-        Cuen.setNombrePropietario(Propietario);
-        return Cuen;
+
+    // Crear una cuenta bancaria
+    public int crearCuenta(int idCliente)
+            throws BancoException {
+
+        if (idCliente <= 0) {
+            throw new BancoException(
+                    "Debe seleccionar un cliente válido."
+            );
+        }
+
+        try {
+            return cuentaDAO.crear(idCliente);
+
+        } catch (SQLException e) {
+
+            throw new BancoException(
+                    ErrorSqlUtil.traducir(e), e
+            );
+        }
+    }
+
+    // Cerrar una cuenta bancaria
+    public void cerrarCuenta(int idCuenta)
+            throws BancoException {
+
+        if (idCuenta <= 0) {
+            throw new BancoException(
+                    "La cuenta seleccionada no es válida."
+            );
+        }
+
+        try {
+
+            boolean cerrada = cuentaDAO.cerrar(idCuenta);
+
+            if (!cerrada) {
+                throw new BancoException(
+                        "No puede cerrarse la cuenta: "
+                        + "tiene saldo distinto de cero "
+                        + "o ya estaba cerrada."
+                );
+            }
+
+        } catch (SQLException e) {
+
+            throw new BancoException(
+                    ErrorSqlUtil.traducir(e), e
+            );
+        }
     }
 
 }

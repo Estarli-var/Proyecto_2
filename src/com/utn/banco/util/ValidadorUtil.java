@@ -13,7 +13,8 @@ import java.util.regex.Pattern;
  */
 public class ValidadorUtil {
 
-    private static final Pattern CORREO = Pattern.compile("^[\\\\w.+-]+@[\\\\w-]+(\\\\.[\\\\w-]+)+$");
+private static final Pattern CORREO = Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
+
 
     private ValidadorUtil() {
     }

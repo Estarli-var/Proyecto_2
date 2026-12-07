@@ -3,18 +3,295 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.utn.banco.vista;
-
+import com.utn.banco.controlador.ClienteController;
+import com.utn.banco.modelo.Cliente;
+import com.utn.banco.util.BancoException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
 /**
  *
  * @author estar
  */
-public class PanelClientes extends javax.swing.JPanel {
-
+public class PanelClientes extends javax.swing.JPanel implements Recargable{
+private final ClienteController controlador = new ClienteController();
+private final ClienteTableModel modeloTabla = new ClienteTableModel();
     /**
      * Creates new form PanelClientes
      */
     public PanelClientes() {
         initComponents();
+            // Conectar el modelo personalizado con la tabla
+    tblClientes.setModel(modeloTabla);
+
+    // Permitir seleccionar una sola fila
+    tblClientes.setSelectionMode(
+            ListSelectionModel.SINGLE_SELECTION
+    );
+
+    // Configurar botones inicialmente
+    btnModificar.setEnabled(false);
+    btnEliminar.setEnabled(false);
+
+    // Eventos de los botones
+    btnRegistrar.addActionListener(e -> registrarCliente());
+    btnModificar.addActionListener(e -> modificarCliente());
+    btnEliminar.addActionListener(e -> eliminarCliente());
+    btnLimpiar.addActionListener(e -> limpiarFormulario());
+    btnBuscar.addActionListener(e -> buscarClientes());
+    btnVerTodos.addActionListener(e -> verTodos());
+
+    // Permitir buscar presionando Enter
+    txtBuscar.addActionListener(e -> buscarClientes());
+
+    // Evento de selección de la tabla
+    tblClientes.getSelectionModel().addListSelectionListener(e -> {
+        if (!e.getValueIsAdjusting()) {
+            seleccionarCliente();
+        }
+    });
+
+    // Cargar clientes al abrir el panel
+    recargar();
+    }
+    // </editor-fold>
+    // Cargar todos los clientes desde MariaDB
+@Override
+    public void recargar() {
+
+        try {
+            List<Cliente> lista = controlador.listar("");
+
+            modeloTabla.setDatos(lista);
+
+            tblClientes.clearSelection();
+
+            limpiarCampos();
+
+        } catch (BancoException e) {
+            mostrarError(e);
+        }
+    }
+    private void registrarCliente() {
+
+        Cliente cliente = new Cliente(
+                0,
+                txtIdentificacion.getText().trim(),
+                txtNombre.getText().trim(),
+                txtTelefono.getText().trim(),
+                txtCorreo.getText().trim()
+        );
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea registrar este cliente?",
+                "Confirmar registro",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            controlador.Registrar(cliente);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cliente registrado correctamente.",
+                    "Registro exitoso",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            limpiarFormulario();
+
+        } catch (BancoException e) {
+            mostrarError(e);
+        }
+    }
+    private void modificarCliente() {
+
+        if (tblClientes.getSelectedRow() == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Seleccione un cliente de la tabla.",
+                    "Aviso",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int idCliente = Integer.parseInt(txtId.getText());
+
+        Cliente cliente = new Cliente(
+                idCliente,
+                txtIdentificacion.getText().trim(),
+                txtNombre.getText().trim(),
+                txtTelefono.getText().trim(),
+                txtCorreo.getText().trim()
+        );
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea guardar los cambios de este cliente?",
+                "Confirmar modificación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            controlador.Modificar(cliente);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cliente modificado correctamente.",
+                    "Modificación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+
+            limpiarFormulario();
+
+        } catch (BancoException e) {
+            mostrarError(e);
+        }
+    }
+
+    private void eliminarCliente() {
+
+        if (tblClientes.getSelectedRow() == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Seleccione un cliente de la tabla.",
+                    "Aviso",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int idCliente = Integer.parseInt(txtId.getText());
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea eliminar al cliente "
+                + txtNombre.getText() + "?\n\n"
+                + "Esta operación no se puede deshacer.",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            controlador.Eliminar(idCliente);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cliente eliminado correctamente.",
+                    "Eliminación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            limpiarFormulario();
+
+        } catch (BancoException e) {
+            mostrarError(e);
+        }
+    }
+    private void seleccionarCliente() {
+
+        int filaSeleccionada = tblClientes.getSelectedRow();
+
+        if (filaSeleccionada == -1) {
+            btnModificar.setEnabled(false);
+            btnEliminar.setEnabled(false);
+            return;
+        }
+
+        int filaModelo = tblClientes.convertRowIndexToModel(
+                filaSeleccionada
+        );
+
+        Cliente cliente = modeloTabla.getClienteAt(filaModelo);
+
+        txtId.setText(String.valueOf(cliente.getIdCliente()));
+        txtIdentificacion.setText(cliente.getIdentificacion());
+        txtNombre.setText(cliente.getNombre());
+        txtTelefono.setText(cliente.getTelefono());
+        txtCorreo.setText(cliente.getCorreo());
+
+        btnModificar.setEnabled(true);
+        btnEliminar.setEnabled(true);
+    }
+    private void buscarClientes() {
+
+        String filtro = txtBuscar.getText().trim();
+
+        try {
+
+            modeloTabla.setDatos(controlador.listar(filtro));
+
+            tblClientes.clearSelection();
+            limpiarCampos();
+        } catch (BancoException e) {
+            mostrarError(e);
+        }
+    }
+    private void verTodos() {
+
+        txtBuscar.setText("");
+
+        recargar();
+    }
+    private void limpiarFormulario() {
+
+        txtBuscar.setText("");
+
+        tblClientes.clearSelection();
+
+        limpiarCampos();
+
+        recargar();
+    }
+    private void limpiarCampos() {
+
+        txtId.setText("Automático");
+
+        txtIdentificacion.setText("");
+        txtNombre.setText("");
+        txtTelefono.setText("");
+        txtCorreo.setText("");
+
+        btnModificar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+    }
+    private void mostrarError(BancoException e) {
+
+        String mensaje = e.getMessage();
+
+        int tipo = JOptionPane.WARNING_MESSAGE;
+
+        if (mensaje != null && mensaje.startsWith("Error técnico:")) {
+            tipo = JOptionPane.ERROR_MESSAGE;
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Atención",
+                tipo
+        );
     }
 
     /**
