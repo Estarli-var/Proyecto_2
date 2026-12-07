@@ -52,7 +52,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema de Gestión Bancaria");
-        setPreferredSize(new java.awt.Dimension(700, 550));
         setResizable(false);
 
         pnlPrincipal.setBackground(new java.awt.Color(250, 250, 250));
@@ -95,6 +94,11 @@ public class MenuPrincipal extends javax.swing.JFrame {
         pnlOperaciones.setBackground(new java.awt.Color(255, 255, 255));
         pnlOperaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 220, 220), 1, true));
         pnlOperaciones.setPreferredSize(new java.awt.Dimension(280, 135));
+        pnlOperaciones.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlOperacionesMouseClicked(evt);
+            }
+        });
 
         lblIconoOperaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/intercambiar.png"))); // NOI18N
 
@@ -302,6 +306,16 @@ public class MenuPrincipal extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
+        javax.swing.JDialog ventana = new javax.swing.JDialog(this, "Operaciones", true);
+
+        ventana.setContentPane(new PanelOperaciones());
+        ventana.setDefaultCloseOperation(javax.swing.JDialog.DISPOSE_ON_CLOSE);
+        ventana.pack();
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_pnlOperacionesMouseClicked
 
     /**
      * @param args the command line arguments
