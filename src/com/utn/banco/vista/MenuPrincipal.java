@@ -1,9 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package com.utn.banco.vista;
 
+package com.utn.banco.vista;
+import com.utn.banco.config.ConexionBD;
 /**
  *
  * @author estar
@@ -17,8 +14,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
      */
     public MenuPrincipal() {
         initComponents();
-    }
 
+    }
 
 
 
@@ -31,63 +28,279 @@ public class MenuPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlEncabezado = new javax.swing.JPanel();
+        pnlPrincipal = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
-        pnlEstado = new javax.swing.JPanel();
-        lblEstado = new javax.swing.JLabel();
-        tabs = new javax.swing.JTabbedPane();
+        lblSubTitulo = new javax.swing.JLabel();
+        pnlOperaciones = new javax.swing.JPanel();
+        lblIconoOperaciones = new javax.swing.JLabel();
+        lblTituloOperaciones = new javax.swing.JLabel();
+        lblDescripcionOperaciones = new javax.swing.JLabel();
+        lblMenuPrincipal = new javax.swing.JLabel();
+        pnlClientes = new javax.swing.JPanel();
+        lblIconoCliente = new javax.swing.JLabel();
+        lblTituloClientes = new javax.swing.JLabel();
+        lblDescripcionClientes = new javax.swing.JLabel();
+        pnlCuentas = new javax.swing.JPanel();
+        lblIconoCuentas = new javax.swing.JLabel();
+        lblTituloCuentas = new javax.swing.JLabel();
+        lblDescripcionCuentas = new javax.swing.JLabel();
+        pnlHistorial = new javax.swing.JPanel();
+        lblIconoHistorial = new javax.swing.JLabel();
+        lblTituloHistorial = new javax.swing.JLabel();
+        lblDescripcionHistorial = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema de Gestión Bancaria");
-        setPreferredSize(new java.awt.Dimension(1100, 700));
+        setPreferredSize(new java.awt.Dimension(700, 550));
+        setResizable(false);
 
-        pnlEncabezado.setPreferredSize(new java.awt.Dimension(75, 75));
+        pnlPrincipal.setBackground(new java.awt.Color(250, 250, 250));
 
-        lblTitulo.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
-        lblTitulo.setText("SISTEMA DE GESTIÓN BANCARIA");
+        jPanel1.setBackground(new java.awt.Color(22, 50, 84));
 
-        javax.swing.GroupLayout pnlEncabezadoLayout = new javax.swing.GroupLayout(pnlEncabezado);
-        pnlEncabezado.setLayout(pnlEncabezadoLayout);
-        pnlEncabezadoLayout.setHorizontalGroup(
-            pnlEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlEncabezadoLayout.createSequentialGroup()
-                .addComponent(lblTitulo)
-                .addGap(0, 94, Short.MAX_VALUE))
+        lblTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/banca-en-linea.png"))); // NOI18N
+        lblTitulo.setText("BANCA DIGITAL");
+
+        lblSubTitulo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lblSubTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblSubTitulo.setText("Sistema de gestión bancaria");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(lblTitulo))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(64, 64, 64)
+                        .addComponent(lblSubTitulo)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pnlEncabezadoLayout.setVerticalGroup(
-            pnlEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlEncabezadoLayout.createSequentialGroup()
-                .addComponent(lblTitulo)
-                .addGap(0, 49, Short.MAX_VALUE))
-        );
-
-        getContentPane().add(pnlEncabezado, java.awt.BorderLayout.PAGE_START);
-
-        pnlEstado.setPreferredSize(new java.awt.Dimension(35, 35));
-
-        lblEstado.setText("Verificando conexión...");
-
-        javax.swing.GroupLayout pnlEstadoLayout = new javax.swing.GroupLayout(pnlEstado);
-        pnlEstado.setLayout(pnlEstadoLayout);
-        pnlEstadoLayout.setHorizontalGroup(
-            pnlEstadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlEstadoLayout.createSequentialGroup()
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblEstado)
-                .addContainerGap(338, Short.MAX_VALUE))
-        );
-        pnlEstadoLayout.setVerticalGroup(
-            pnlEstadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlEstadoLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblEstado)
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addComponent(lblTitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubTitulo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        getContentPane().add(pnlEstado, java.awt.BorderLayout.PAGE_END);
-        getContentPane().add(tabs, java.awt.BorderLayout.CENTER);
+        pnlOperaciones.setBackground(new java.awt.Color(255, 255, 255));
+        pnlOperaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 220, 220), 1, true));
+        pnlOperaciones.setPreferredSize(new java.awt.Dimension(280, 135));
+
+        lblIconoOperaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/intercambiar.png"))); // NOI18N
+
+        lblTituloOperaciones.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblTituloOperaciones.setForeground(new java.awt.Color(20, 20, 20));
+        lblTituloOperaciones.setText("Operaciones");
+
+        lblDescripcionOperaciones.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDescripcionOperaciones.setForeground(new java.awt.Color(102, 102, 102));
+        lblDescripcionOperaciones.setText("Transacciones y procesamiento automático");
+
+        javax.swing.GroupLayout pnlOperacionesLayout = new javax.swing.GroupLayout(pnlOperaciones);
+        pnlOperaciones.setLayout(pnlOperacionesLayout);
+        pnlOperacionesLayout.setHorizontalGroup(
+            pnlOperacionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlOperacionesLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(pnlOperacionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDescripcionOperaciones)
+                    .addComponent(lblTituloOperaciones)
+                    .addComponent(lblIconoOperaciones))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+        pnlOperacionesLayout.setVerticalGroup(
+            pnlOperacionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlOperacionesLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblIconoOperaciones)
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloOperaciones)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDescripcionOperaciones)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        lblMenuPrincipal.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
+        lblMenuPrincipal.setForeground(new java.awt.Color(20, 20, 20));
+        lblMenuPrincipal.setText("Menú principal");
+
+        pnlClientes.setBackground(new java.awt.Color(255, 255, 255));
+        pnlClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 220, 220), 1, true));
+        pnlClientes.setPreferredSize(new java.awt.Dimension(280, 135));
+
+        lblIconoCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/usuarios.png"))); // NOI18N
+
+        lblTituloClientes.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblTituloClientes.setForeground(new java.awt.Color(20, 20, 20));
+        lblTituloClientes.setText("Clientes");
+
+        lblDescripcionClientes.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDescripcionClientes.setForeground(new java.awt.Color(102, 102, 102));
+        lblDescripcionClientes.setText("Registrar, consultar, modificar y eliminar clientes.");
+
+        javax.swing.GroupLayout pnlClientesLayout = new javax.swing.GroupLayout(pnlClientes);
+        pnlClientes.setLayout(pnlClientesLayout);
+        pnlClientesLayout.setHorizontalGroup(
+            pnlClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlClientesLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(pnlClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDescripcionClientes)
+                    .addComponent(lblTituloClientes)
+                    .addComponent(lblIconoCliente))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlClientesLayout.setVerticalGroup(
+            pnlClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlClientesLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblIconoCliente)
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloClientes)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDescripcionClientes)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        pnlCuentas.setBackground(new java.awt.Color(255, 255, 255));
+        pnlCuentas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 220, 220), 1, true));
+        pnlCuentas.setPreferredSize(new java.awt.Dimension(280, 135));
+
+        lblIconoCuentas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/bolso.png"))); // NOI18N
+
+        lblTituloCuentas.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblTituloCuentas.setForeground(new java.awt.Color(20, 20, 20));
+        lblTituloCuentas.setText("Cuentas");
+
+        lblDescripcionCuentas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDescripcionCuentas.setForeground(new java.awt.Color(102, 102, 102));
+        lblDescripcionCuentas.setText("Crear, consultar y cerrar cuentas bancarias");
+
+        javax.swing.GroupLayout pnlCuentasLayout = new javax.swing.GroupLayout(pnlCuentas);
+        pnlCuentas.setLayout(pnlCuentasLayout);
+        pnlCuentasLayout.setHorizontalGroup(
+            pnlCuentasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCuentasLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(pnlCuentasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDescripcionCuentas)
+                    .addComponent(lblTituloCuentas)
+                    .addComponent(lblIconoCuentas))
+                .addContainerGap(40, Short.MAX_VALUE))
+        );
+        pnlCuentasLayout.setVerticalGroup(
+            pnlCuentasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCuentasLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblIconoCuentas)
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloCuentas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDescripcionCuentas)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        pnlHistorial.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHistorial.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(220, 220, 220), 1, true));
+        pnlHistorial.setPreferredSize(new java.awt.Dimension(280, 135));
+
+        lblIconoHistorial.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/flecha-hacia-atras.png"))); // NOI18N
+
+        lblTituloHistorial.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblTituloHistorial.setForeground(new java.awt.Color(20, 20, 20));
+        lblTituloHistorial.setText("Historial");
+
+        lblDescripcionHistorial.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDescripcionHistorial.setForeground(new java.awt.Color(102, 102, 102));
+        lblDescripcionHistorial.setText("Transacciones y procesamiento automático");
+
+        javax.swing.GroupLayout pnlHistorialLayout = new javax.swing.GroupLayout(pnlHistorial);
+        pnlHistorial.setLayout(pnlHistorialLayout);
+        pnlHistorialLayout.setHorizontalGroup(
+            pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDescripcionHistorial)
+                    .addComponent(lblTituloHistorial)
+                    .addComponent(lblIconoHistorial))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+        pnlHistorialLayout.setVerticalGroup(
+            pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(lblIconoHistorial)
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloHistorial)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDescripcionHistorial)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
+        pnlPrincipal.setLayout(pnlPrincipalLayout);
+        pnlPrincipalLayout.setHorizontalGroup(
+            pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                        .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblMenuPrincipal)
+                            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(pnlClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(pnlOperaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(28, 28, 28)
+                                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(pnlCuentas, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(0, 28, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        pnlPrincipalLayout.setVerticalGroup(
+            pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblMenuPrincipal)
+                .addGap(18, 18, 18)
+                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlCuentas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(37, 37, 37)
+                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlOperaciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(67, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -116,10 +329,26 @@ public class MenuPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel lblEstado;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblDescripcionClientes;
+    private javax.swing.JLabel lblDescripcionCuentas;
+    private javax.swing.JLabel lblDescripcionHistorial;
+    private javax.swing.JLabel lblDescripcionOperaciones;
+    private javax.swing.JLabel lblIconoCliente;
+    private javax.swing.JLabel lblIconoCuentas;
+    private javax.swing.JLabel lblIconoHistorial;
+    private javax.swing.JLabel lblIconoOperaciones;
+    private javax.swing.JLabel lblMenuPrincipal;
+    private javax.swing.JLabel lblSubTitulo;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JPanel pnlEncabezado;
-    private javax.swing.JPanel pnlEstado;
-    private javax.swing.JTabbedPane tabs;
+    private javax.swing.JLabel lblTituloClientes;
+    private javax.swing.JLabel lblTituloCuentas;
+    private javax.swing.JLabel lblTituloHistorial;
+    private javax.swing.JLabel lblTituloOperaciones;
+    private javax.swing.JPanel pnlClientes;
+    private javax.swing.JPanel pnlCuentas;
+    private javax.swing.JPanel pnlHistorial;
+    private javax.swing.JPanel pnlOperaciones;
+    private javax.swing.JPanel pnlPrincipal;
     // End of variables declaration//GEN-END:variables
 }
