@@ -9,6 +9,9 @@ import com.utn.banco.modelo.EstadoSolicitud;
 import com.utn.banco.modelo.ResultadoOperacion;
 import com.utn.banco.modelo.ResultadoTipo;
 import com.utn.banco.modelo.SolicitudOperacion;
+import com.utn.banco.dao.CuentaDAO;
+import com.utn.banco.util.ErrorSqlUtil;
+import java.sql.SQLException;
 import com.utn.banco.modelo.TipoOperacion;
 import com.utn.banco.servicio.BancoService;
 import com.utn.banco.servicio.ProcesamientoListener;
@@ -28,13 +31,14 @@ public class OperacionController {
     private final BancoService Servi = new BancoService();
     private final List<SolicitudOperacion> Soli = new ArrayList<>();
     private int Consecutivo = 0;
+    private final CuentaDAO CuentaDao = new CuentaDAO();
     
-    //devuelve dos cuentas de prueba. En la fase 1 sale de CuentaDAO
-    public List<Cuenta> ListarCuentas() {
-        List<Cuenta> Lista = new ArrayList<>();
-        Lista.add(CuentaDePrueba(1, "CUENTA-PRUEBA-A", "Cliente de prueba A"));
-        Lista.add(CuentaDePrueba(2, "CUENTA-PRUEBA-B", "Cliente de prueba B"));
-        return Lista;
+    public List<Cuenta> ListarCuentas() throws BancoException {
+        try {
+            return CuentaDao.listar(null);
+        } catch (SQLException e) {
+            throw new BancoException(ErrorSqlUtil.traducir(e), e);
+        }
     }
     
     //Los datos malos se devuelven como DATOS_INVALIDOS
@@ -64,28 +68,7 @@ public class OperacionController {
         }
         Soli.remove(sol);
     }
-    
-    //Valida y avisa que termino
-    public void IniciarProcesamiento(boolean UsarLatch, ProcesamientoListener Listener) throws BancoException {
-        int Pendientes = 0;
-        
-        for (SolicitudOperacion Solici : Soli) {
-            if(Solici.getEstado() == EstadoSolicitud.PENDIENTE){
-                Pendientes++;
-            }
-        }
-        
-        if (Pendientes == 0) {
-            throw new BancoException("No hay solicitudes pendientes para procesar.");
-        }
-        
-        if (UsarLatch && Pendientes != 2) {
-            throw new BancoException("Con el latch debe haber exactamente 2 solicitudes pendientes.");
-        }
-        
-        Listener.ProcesamientoTerminado();
-    }
-       
+      
     private SolicitudOperacion CrearSolicitud(int Id, TipoOperacion Tipo, Cuenta Origen, Cuenta Destino, BigDecimal Monto) {
         Integer IdOrigen = (Origen == null) ? null : Origen.getIdCuenta();
         Integer IdDestino = (Destino == null) ? null : Destino.getIdCuenta();
@@ -94,17 +77,8 @@ public class OperacionController {
         return new SolicitudOperacion(Id, Tipo, IdOrigen, IdDestino, TextoOrigen, TextoDestino, Monto);
     }
     
-    private Cuenta CuentaDePrueba(int Id, String Numero, String Propietario) {
-        Cuenta Cuen = new Cuenta();
-        Cuen.setIdCuenta(Id);
-        Cuen.setNumeroCuenta(Numero);
-        Cuen.setNombrePropietario(Propietario);
-        Cuen.setSaldo(new BigDecimal("100000.00"));
-        Cuen.setEstado("ACTIVA");
-        return Cuen;
-    }
     /** Valida la cola y arranca los dos hilos. El servicio avisa al listener. */
-    public void iniciarProcesamiento(boolean UsarLatch, ProcesamientoListener Listener) throws BancoException {
+    public void IniciarProcesamiento(boolean UsarLatch, ProcesamientoListener Listener) throws BancoException {
         List<SolicitudOperacion> Pendientes = new ArrayList<>();
         for (SolicitudOperacion Solici : Soli) {
             if (Solici.getEstado() == EstadoSolicitud.PENDIENTE) {
