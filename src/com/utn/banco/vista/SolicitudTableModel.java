@@ -14,7 +14,7 @@ import javax.swing.table.AbstractTableModel;
 public class SolicitudTableModel extends AbstractTableModel {
 
     private static final String[] COLUMNAS = {
-        "ID", "Tipo", "Origen", "Destino", "Monto", "Estado","Resultado", "Hilo"};
+        "ID", "Operación", "Origen", "Destino", "Monto", "Estado","Resultado", "Hilo"};
     
     private static final List<SolicitudOperacion> Solici = new ArrayList<>();
     

@@ -1,22 +1,162 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package com.utn.banco.vista;
 
+import com.utn.banco.controlador.OperacionController;
+import com.utn.banco.modelo.Cuenta;
+import com.utn.banco.modelo.TipoOperacion;
+import com.utn.banco.modelo.ResultadoOperacion;
+import javax.swing.JOptionPane;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import com.utn.banco.modelo.EstadoSolicitud;
+import com.utn.banco.modelo.SolicitudOperacion;
+import com.utn.banco.servicio.ProcesamientoListener;
+import com.utn.banco.util.BancoException;
+import javax.swing.SwingUtilities;
 /**
  *
  * @author Aaron Diaz
  */
-public class PanelOperaciones extends javax.swing.JPanel {
-
+public class PanelOperaciones extends javax.swing.JPanel implements Recargable {
+    
+    private final OperacionController Controlador = new OperacionController();
+    private final SolicitudTableModel Modelo = new SolicitudTableModel();
     /**
      * Creates new form PanelOperaciones
      */
+    
     public PanelOperaciones() {
         initComponents();
+        ConfigurarTabla();
+        cmbTipo.setModel(new DefaultComboBoxModel<>(TipoOperacion.values()));
+        AjustarCamposSegunTipo();
+        recargar();
+        ActualizarResumen();
+    }
+    
+    private void ConfigurarTabla() {
+        tblSolicitudes.setModel(Modelo);
+        
+        int[] Ocultas = {6,3,2};
+        
+        for (int i : Ocultas) {
+            tblSolicitudes.getColumnModel().removeColumn(tblSolicitudes.getColumnModel().getColumn(i));
+        }
+    }
+    
+    private void AjustarCamposSegunTipo() {
+        TipoOperacion Tipo = (TipoOperacion) cmbTipo.getSelectedItem();
+        boolean PideOrigen = Tipo != TipoOperacion.DEPOSITO;
+        boolean PideDestino = Tipo != TipoOperacion.RETIRO;
+        boolean EsTransferencia = Tipo == TipoOperacion.TRANSFERENCIA;
+        
+        lblOrigen.setVisible(PideOrigen);
+        cmbOrigen.setVisible(PideOrigen);
+        lblDestino.setVisible(PideDestino);
+        cmbDestino.setVisible(PideDestino);
+        
+        chkSimularError.setEnabled(EsTransferencia);
+        if (!EsTransferencia) {
+            chkSimularError.setSelected(false);
+        }
+    }
+    
+    @Override
+    public void recargar() {
+        List<Cuenta> Cuentas = Controlador.ListarCuentas();
+        cmbOrigen.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
+        cmbDestino.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
+    }
+    
+    private Cuenta CuentaOrigenElegida() {
+        TipoOperacion Tipo = (TipoOperacion) cmbTipo.getSelectedItem();
+        return (Tipo == TipoOperacion.DEPOSITO) ? null : (Cuenta) cmbOrigen.getSelectedItem();
+    }
+ 
+    private Cuenta CuentaDestinoElegida() {
+        TipoOperacion Tipo = (TipoOperacion) cmbTipo.getSelectedItem();
+        return (Tipo == TipoOperacion.RETIRO) ? null : (Cuenta) cmbDestino.getSelectedItem();
+    }
+    
+    private void MostrarResultado(ResultadoOperacion Result) {
+        int Icono;
+        switch (Result.getTipo()) {
+            case APLICADO:
+                Icono = JOptionPane.INFORMATION_MESSAGE;
+                break;
+            case ERROR_TECNICO:
+                Icono = JOptionPane.ERROR_MESSAGE;
+                break;
+            default:
+                Icono = JOptionPane.WARNING_MESSAGE;
+        }
+        JOptionPane.showMessageDialog(this, Result.getMensaje(), "Operación bancaria", Icono);
     }
 
+    private void LimpiarFormulario() {
+        txtMonto.setText("");
+        chkSimularError.setSelected(false);
+        cmbTipo.setSelectedIndex(0);
+        if (cmbOrigen.getItemCount() > 0) {
+            cmbOrigen.setSelectedIndex(0);
+        }
+        if (cmbDestino.getItemCount() > 0) {
+            cmbDestino.setSelectedIndex(0);
+        }
+        AjustarCamposSegunTipo();
+        txtMonto.requestFocus();
+    }
+    
+    private final ProcesamientoListener Listener = new ProcesamientoListener() {
+        
+        public void SolicitudActualizada(SolicitudOperacion sol) {
+            SwingUtilities.invokeLater(() -> {
+                Modelo.Actualizar(sol);
+                ActualizarResumen();
+            });
+        }
+
+        
+        public void ProcesamientoTerminado() {
+            SwingUtilities.invokeLater(() -> {
+                BloquearControles(false);
+                ActualizarResumen();
+            });
+        }
+    };
+
+    private void ActualizarResumen() {
+        lblResumen.setText("Solicitudes: " + Modelo.getRowCount()
+                + " · Aplicadas: " + Modelo.Contar(EstadoSolicitud.APLICADA)
+                + " · Rechazadas: " + Modelo.Contar(EstadoSolicitud.RECHAZADA)
+                + " · Con error: " + Modelo.Contar(EstadoSolicitud.ERROR));
+    }
+
+    private void BloquearControles(boolean procesando) {
+        boolean Habilitado = !procesando;
+        btnEjecutar.setEnabled(Habilitado);
+        btnAgregarSolicitud.setEnabled(Habilitado);
+        btnLimpiar.setEnabled(Habilitado);
+        btnQuitarSolicitud.setEnabled(Habilitado);
+        btnIniciarProcesamiento.setEnabled(Habilitado);
+        chkLatch.setEnabled(Habilitado);
+        cmbTipo.setEnabled(Habilitado);
+        cmbOrigen.setEnabled(Habilitado);
+        cmbDestino.setEnabled(Habilitado);
+        txtMonto.setEnabled(Habilitado);
+        if (Habilitado) {
+            AjustarCamposSegunTipo();
+        } else {
+            chkSimularError.setEnabled(false);
+        }
+    }
+
+    private void Advertir(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Operación bancaria", JOptionPane.WARNING_MESSAGE);
+    }
+    
+
+        
+        
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -73,17 +213,21 @@ public class PanelOperaciones extends javax.swing.JPanel {
 
         btnEjecutar.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnEjecutar.setText("Ejecutar");
+        btnEjecutar.addActionListener(this::btnEjecutarActionPerformed);
         pnlBotones.add(btnEjecutar);
 
         btnAgregarSolicitud.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnAgregarSolicitud.setText("Agregar solicitud");
+        btnAgregarSolicitud.addActionListener(this::btnAgregarSolicitudActionPerformed);
         pnlBotones.add(btnAgregarSolicitud);
 
         btnLimpiar.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
         pnlBotones.add(btnLimpiar);
 
         cmbTipo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        cmbTipo.addActionListener(this::cmbTipoActionPerformed);
 
         cmbOrigen.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
 
@@ -185,15 +329,22 @@ public class PanelOperaciones extends javax.swing.JPanel {
             }
         });
         tblSolicitudes.setRowHeight(32);
+        tblSolicitudes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblSolicitudesMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblSolicitudes);
 
         btnIniciarProcesamiento.setBackground(new java.awt.Color(27, 107, 53));
         btnIniciarProcesamiento.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnIniciarProcesamiento.setText("Iniciar Procesamiento");
+        btnIniciarProcesamiento.addActionListener(this::btnIniciarProcesamientoActionPerformed);
 
         btnQuitarSolicitud.setBackground(new java.awt.Color(183, 28, 28));
         btnQuitarSolicitud.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnQuitarSolicitud.setText("Quitar Solicitud");
+        btnQuitarSolicitud.addActionListener(this::btnQuitarSolicitudActionPerformed);
 
         chkLatch.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         chkLatch.setText("Prueba controlada CountDownLatch (2 Hilos)");
@@ -253,6 +404,78 @@ public class PanelOperaciones extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnEjecutarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEjecutarActionPerformed
+        ResultadoOperacion Result = Controlador.EjecutarIndividual(
+        (TipoOperacion) cmbTipo.getSelectedItem(),
+        CuentaOrigenElegida(),
+        CuentaDestinoElegida(),
+        txtMonto.getText(),
+        chkSimularError.isSelected());
+        MostrarResultado(Result);
+        if (Result.EsAplicado()) {
+            LimpiarFormulario();
+        }
+    }//GEN-LAST:event_btnEjecutarActionPerformed
+
+    private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
+       AjustarCamposSegunTipo();
+    }//GEN-LAST:event_cmbTipoActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        LimpiarFormulario();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnAgregarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarSolicitudActionPerformed
+        try {
+            SolicitudOperacion sol = Controlador.AgregarSolicitud(
+                (TipoOperacion) cmbTipo.getSelectedItem(),
+                CuentaOrigenElegida(),
+                CuentaDestinoElegida(),
+                    txtMonto.getText());
+            Modelo.Agregar(sol);
+            ActualizarResumen();
+            LimpiarFormulario();
+        } catch (BancoException e) {
+            Advertir(e.getMessage());
+        }
+    }//GEN-LAST:event_btnAgregarSolicitudActionPerformed
+
+    private void btnQuitarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarSolicitudActionPerformed
+          int Fila = tblSolicitudes.getSelectedRow();
+        if (Fila < 0) {
+            Advertir("Seleccione una solicitud de la tabla.");
+            return;
+        }
+        SolicitudOperacion sol = Modelo.getSolicitud(tblSolicitudes.convertRowIndexToModel(Fila));
+        try {
+            Controlador.QuitarSolicitud(sol);
+            Modelo.Quitar(sol);
+            ActualizarResumen();
+        } catch (BancoException e) {
+            Advertir(e.getMessage());
+        }
+    }//GEN-LAST:event_btnQuitarSolicitudActionPerformed
+
+    private void btnIniciarProcesamientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarProcesamientoActionPerformed
+        try {
+            Controlador.iniciarProcesamiento(chkLatch.isSelected(), Listener);
+            BloquearControles(true);
+        } catch (BancoException e) {
+            Advertir(e.getMessage());
+        }
+    }//GEN-LAST:event_btnIniciarProcesamientoActionPerformed
+
+    private void tblSolicitudesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblSolicitudesMouseClicked
+        if (evt.getClickCount() == 2 && tblSolicitudes.getSelectedRow() >= 0) {
+            SolicitudOperacion sol = Modelo.getSolicitud(
+                    tblSolicitudes.convertRowIndexToModel(tblSolicitudes.getSelectedRow()));
+            if (!sol.getResultado().isEmpty()) {
+                JOptionPane.showMessageDialog(this, sol.getResultado(),
+                        "Solicitud " + sol.getId(), JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_tblSolicitudesMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregarSolicitud;
@@ -262,9 +485,9 @@ public class PanelOperaciones extends javax.swing.JPanel {
     private javax.swing.JButton btnQuitarSolicitud;
     private javax.swing.JCheckBox chkLatch;
     private javax.swing.JCheckBox chkSimularError;
-    private javax.swing.JComboBox<String> cmbDestino;
-    private javax.swing.JComboBox<String> cmbOrigen;
-    private javax.swing.JComboBox<String> cmbTipo;
+    private javax.swing.JComboBox<Cuenta> cmbDestino;
+    private javax.swing.JComboBox<Cuenta> cmbOrigen;
+    private javax.swing.JComboBox<TipoOperacion> cmbTipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -280,4 +503,5 @@ public class PanelOperaciones extends javax.swing.JPanel {
     private javax.swing.JTable tblSolicitudes;
     private javax.swing.JTextField txtMonto;
     // End of variables declaration//GEN-END:variables
+
 }
