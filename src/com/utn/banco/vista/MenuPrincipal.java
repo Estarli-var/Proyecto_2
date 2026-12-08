@@ -361,10 +361,10 @@ private void configurarTarjetaClientes() {
 }
 
     private void pnlClientesMouseClicked(java.awt.event.MouseEvent evt) {
-        abrirVentanaModal("Operaciones",new PanelClientes());
+        abrirVentanaModal("Gestión de clientes",new PanelClientes());
     }
     private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
-        abrirVentanaModal("Gestión de clientes",new PanelOperaciones());
+        abrirVentanaModal("Operaciones",new PanelOperaciones());
     }//GEN-LAST:event_pnlOperacionesMouseClicked
 
     /**

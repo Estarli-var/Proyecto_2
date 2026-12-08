@@ -70,16 +70,16 @@
                                       <Component id="lblDestino" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="lblMonto" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="-2" pref="62" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                       <Component id="cmbTipo" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                                      <Component id="cmbOrigen" alignment="0" pref="280" max="32767" attributes="0"/>
+                                      <Component id="txtMonto" min="-2" pref="100" max="-2" attributes="0"/>
+                                      <Component id="cmbOrigen" alignment="0" pref="335" max="32767" attributes="0"/>
                                       <Component id="cmbDestino" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="txtMonto" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
-                          <EmptySpace pref="56" max="32767" attributes="0"/>
+                          <EmptySpace pref="36" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>

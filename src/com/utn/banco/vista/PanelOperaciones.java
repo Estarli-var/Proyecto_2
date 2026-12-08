@@ -256,13 +256,13 @@ public class PanelOperaciones extends javax.swing.JPanel implements Recargable {
                                     .addComponent(lblOrigen)
                                     .addComponent(lblDestino)
                                     .addComponent(lblMonto))
-                                .addGap(62, 62, 62)
+                                .addGap(27, 27, 27)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(cmbOrigen, 0, 280, Short.MAX_VALUE)
-                                    .addComponent(cmbDestino, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addContainerGap(56, Short.MAX_VALUE))))
+                                    .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbOrigen, 0, 335, Short.MAX_VALUE)
+                                    .addComponent(cmbDestino, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addContainerGap(36, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -462,7 +462,7 @@ public class PanelOperaciones extends javax.swing.JPanel implements Recargable {
 
     private void btnIniciarProcesamientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarProcesamientoActionPerformed
         try {
-            Controlador.iniciarProcesamiento(chkLatch.isSelected(), Listener);
+            Controlador.IniciarProcesamiento(chkLatch.isSelected(), Listener);
             BloquearControles(true);
         } catch (BancoException e) {
             Advertir(e.getMessage());
