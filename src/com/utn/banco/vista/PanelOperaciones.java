@@ -62,9 +62,13 @@ public class PanelOperaciones extends javax.swing.JPanel implements Recargable {
     
     @Override
     public void recargar() {
-        List<Cuenta> Cuentas = Controlador.ListarCuentas();
-        cmbOrigen.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
-        cmbDestino.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
+        try {
+            List<Cuenta> Cuentas = Controlador.ListarCuentas();
+            cmbOrigen.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
+            cmbDestino.setModel(new DefaultComboBoxModel<>(Cuentas.toArray(new Cuenta[0])));
+        } catch (BancoException e) {
+            Advertir(e.getMessage());
+        }
     }
     
     private Cuenta CuentaOrigenElegida() {
