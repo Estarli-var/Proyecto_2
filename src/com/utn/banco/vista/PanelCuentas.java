@@ -4,19 +4,35 @@
  */
 package com.utn.banco.vista;
 
+import com.utn.banco.modelo.Cliente;
+import com.utn.banco.controlador.CuentaController;
 /**
  *
  * @author estar
  */
 public class PanelCuentas extends javax.swing.JPanel {
+    private final CuentaController controlador = new CuentaController();
 
+    private final CuentaTableModel modeloTabla = new CuentaTableModel();
     /**
      * Creates new form PanelCuentas
      */
     public PanelCuentas() {
         initComponents();
+        configurarTabla();
     }
 
+    private void configurarTabla() {
+
+        tblCuentas.setModel(modeloTabla);
+
+        tblCuentas.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        tblCuentas.setAutoCreateRowSorter(true);
+
+        tblCuentas.setFillsViewportHeight(true);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,6 +49,7 @@ public class PanelCuentas extends javax.swing.JPanel {
         btnCrearCuenta = new javax.swing.JButton();
         cmbCliente = new javax.swing.JComboBox<>();
         lblCliente = new javax.swing.JLabel();
+        lblResultado = new javax.swing.JLabel();
         pnlConsulta = new javax.swing.JPanel();
         lblFiltroCliente = new javax.swing.JLabel();
         cmbFiltroCliente = new javax.swing.JComboBox<>();
@@ -85,17 +102,25 @@ public class PanelCuentas extends javax.swing.JPanel {
         lblCliente.setForeground(new java.awt.Color(25, 30, 40));
         lblCliente.setText("Cliente propietario:");
 
+        lblResultado.setBackground(new java.awt.Color(25, 30, 40));
+        lblResultado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblResultado.setForeground(new java.awt.Color(25, 30, 40));
+        lblResultado.setText("Listo para gestionar cuentas.");
+
         javax.swing.GroupLayout pnlCrearCuentaLayout = new javax.swing.GroupLayout(pnlCrearCuenta);
         pnlCrearCuenta.setLayout(pnlCrearCuentaLayout);
         pnlCrearCuentaLayout.setHorizontalGroup(
             pnlCrearCuentaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCrearCuentaLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnCrearCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlCrearCuentaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlCrearCuentaLayout.createSequentialGroup()
+                        .addComponent(lblCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCrearCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResultado))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlCrearCuentaLayout.setVerticalGroup(
@@ -106,7 +131,8 @@ public class PanelCuentas extends javax.swing.JPanel {
                     .addComponent(lblCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCrearCuenta))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addComponent(lblResultado))
         );
 
         pnlConsulta.setBackground(new java.awt.Color(240, 245, 252));
@@ -115,6 +141,8 @@ public class PanelCuentas extends javax.swing.JPanel {
         lblFiltroCliente.setBackground(new java.awt.Color(25, 30, 40));
         lblFiltroCliente.setForeground(new java.awt.Color(25, 30, 40));
         lblFiltroCliente.setText("Filtrar por cliente:");
+
+        cmbFiltroCliente.addActionListener(this::cmbFiltroClienteActionPerformed);
 
         scrCuentas.setBackground(new java.awt.Color(15, 61, 107));
 
@@ -147,16 +175,16 @@ public class PanelCuentas extends javax.swing.JPanel {
         pnlConsultaLayout.setHorizontalGroup(
             pnlConsultaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlConsultaLayout.createSequentialGroup()
+                .addComponent(btnCerrarCuenta)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(pnlConsultaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlConsultaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrCuentas, javax.swing.GroupLayout.DEFAULT_SIZE, 653, Short.MAX_VALUE)
+                    .addComponent(scrCuentas, javax.swing.GroupLayout.DEFAULT_SIZE, 598, Short.MAX_VALUE)
                     .addGroup(pnlConsultaLayout.createSequentialGroup()
-                        .addGroup(pnlConsultaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlConsultaLayout.createSequentialGroup()
-                                .addComponent(lblFiltroCliente)
-                                .addGap(26, 26, 26)
-                                .addComponent(cmbFiltroCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(btnCerrarCuenta))
+                        .addComponent(lblFiltroCliente)
+                        .addGap(26, 26, 26)
+                        .addComponent(cmbFiltroCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -168,9 +196,10 @@ public class PanelCuentas extends javax.swing.JPanel {
                     .addComponent(lblFiltroCliente)
                     .addComponent(cmbFiltroCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrCuentas, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
-                .addComponent(btnCerrarCuenta))
+                .addComponent(scrCuentas, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnCerrarCuenta)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -189,19 +218,24 @@ public class PanelCuentas extends javax.swing.JPanel {
                 .addComponent(pnlCrearCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(pnlConsulta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(8, 8, 8))
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbFiltroClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFiltroClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbFiltroClienteActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarCuenta;
     private javax.swing.JButton btnCrearCuenta;
-    private javax.swing.JComboBox<String> cmbCliente;
-    private javax.swing.JComboBox<String> cmbFiltroCliente;
+    private javax.swing.JComboBox<Cliente> cmbCliente;
+    private javax.swing.JComboBox<Cliente> cmbFiltroCliente;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblCliente;
     private javax.swing.JLabel lblFiltroCliente;
+    private javax.swing.JLabel lblResultado;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlCabecera;
     private javax.swing.JPanel pnlConsulta;
