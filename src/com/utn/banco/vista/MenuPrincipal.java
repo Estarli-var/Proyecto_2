@@ -15,41 +15,73 @@ public class MenuPrincipal extends javax.swing.JFrame {
     public MenuPrincipal() {
         initComponents();
         configurarTarjetaClientes();
+        configurarTarjetaCuentas();
 
     }
+    private void configurarTarjetaCuentas() {
 
-private void configurarTarjetaClientes() {
-
-    java.awt.event.MouseAdapter evento =
-            new java.awt.event.MouseAdapter() {
+        java.awt.event.MouseAdapter evento =
+                new java.awt.event.MouseAdapter() {
 
         @Override
         public void mouseClicked(
                 java.awt.event.MouseEvent evt) {
 
-            pnlClientesMouseClicked(evt);
+            pnlCuentasMouseClicked();
         }
-    };
+        };
 
-    // Registrar el evento en el panel
-    pnlClientes.addMouseListener(evento);
+        // Registrar evento en la tarjeta
+        pnlCuentas.addMouseListener(evento);
 
-    // Registrar el evento en los componentes internos
-    lblIconoCliente.addMouseListener(evento);
-    lblTituloClientes.addMouseListener(evento);
-    lblDescripcionClientes.addMouseListener(evento);
+        // Registrar evento en sus componentes internos
+        lblIconoCuentas.addMouseListener(evento);
+        lblTituloCuentas.addMouseListener(evento);
+        lblDescripcionCuentas.addMouseListener(evento);
 
-    // Cambiar el cursor al pasar sobre la tarjeta
-    java.awt.Cursor cursor =
-            new java.awt.Cursor(
-                    java.awt.Cursor.HAND_CURSOR
-            );
+        // Cambiar cursor
+        java.awt.Cursor cursor =
+                new java.awt.Cursor(
+                        java.awt.Cursor.HAND_CURSOR
+                );
 
-    pnlClientes.setCursor(cursor);
-    lblIconoCliente.setCursor(cursor);
-    lblTituloClientes.setCursor(cursor);
-    lblDescripcionClientes.setCursor(cursor);
-}
+        pnlCuentas.setCursor(cursor);
+        lblIconoCuentas.setCursor(cursor);
+        lblTituloCuentas.setCursor(cursor);
+        lblDescripcionCuentas.setCursor(cursor);
+    }
+    private void configurarTarjetaClientes() {
+
+        java.awt.event.MouseAdapter evento =
+                new java.awt.event.MouseAdapter() {
+
+            @Override
+            public void mouseClicked(
+                    java.awt.event.MouseEvent evt) {
+
+                pnlClientesMouseClicked();
+            }
+        };
+
+        // Registrar el evento en el panel
+        pnlClientes.addMouseListener(evento);
+
+        // Registrar el evento en los componentes internos
+        lblIconoCliente.addMouseListener(evento);
+        lblTituloClientes.addMouseListener(evento);
+        lblDescripcionClientes.addMouseListener(evento);
+
+        // Cambiar el cursor al pasar sobre la tarjeta
+        java.awt.Cursor cursor =
+                new java.awt.Cursor(
+                        java.awt.Cursor.HAND_CURSOR
+                );
+
+        pnlClientes.setCursor(cursor);
+        lblIconoCliente.setCursor(cursor);
+        lblTituloClientes.setCursor(cursor);
+        lblDescripcionClientes.setCursor(cursor);
+    }
 
 
 
@@ -360,13 +392,17 @@ private void configurarTarjetaClientes() {
     ventana.setVisible(true);
 }
 
-    private void pnlClientesMouseClicked(java.awt.event.MouseEvent evt) {
+    private void pnlClientesMouseClicked() {
         abrirVentanaModal("Gestión de clientes",new PanelClientes());
     }
     private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
         abrirVentanaModal("Operaciones",new PanelOperaciones());
     }//GEN-LAST:event_pnlOperacionesMouseClicked
 
+    private void pnlCuentasMouseClicked() {
+        abrirVentanaModal("Gestión de cuentas",new PanelCuentas()
+    );
+}
     /**
      * @param args the command line arguments
      */

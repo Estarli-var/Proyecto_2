@@ -325,20 +325,38 @@ private final ClienteTableModel modeloTabla = new ClienteTableModel();
         spClientes = new javax.swing.JScrollPane();
         tblClientes = new javax.swing.JTable();
 
-        pnlDatosCliente.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(102, 102, 102), 1, true), "Información del cliente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 16))); // NOI18N
+        pnlDatosCliente.setBackground(new java.awt.Color(244, 246, 249));
+        pnlDatosCliente.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(20, 46, 72), 2, true), "Información del cliente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 16), new java.awt.Color(15, 44, 89))); // NOI18N
+        pnlDatosCliente.setForeground(new java.awt.Color(244, 246, 249));
 
+        lblId.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        lblId.setForeground(new java.awt.Color(33, 37, 41));
         lblId.setText("ID interno");
+        lblId.setToolTipText("");
 
         txtId.setEditable(false);
         txtId.setText("Automático");
+        txtId.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
 
+        lblTelefono.setForeground(new java.awt.Color(33, 37, 41));
         lblTelefono.setText("Teléfono *");
 
+        txtIdentificacion.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
+
+        lblCorreo.setForeground(new java.awt.Color(33, 37, 41));
         lblCorreo.setText("Correo electrónico *");
 
+        txtCorreo.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
+
+        lblNombre.setForeground(new java.awt.Color(33, 37, 41));
         lblNombre.setText("Nombre completo *");
 
+        txtNombre.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
+
+        lblIdentificacion.setForeground(new java.awt.Color(33, 37, 41));
         lblIdentificacion.setText("Identificación *");
+
+        txtTelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
 
         btnRegistrar.setBackground(new java.awt.Color(22, 54, 32));
         btnRegistrar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -382,7 +400,7 @@ private final ClienteTableModel modeloTabla = new ClienteTableModel();
                                         .addComponent(txtCorreo)
                                         .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE))
                                     .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(94, 94, 94)
+                        .addGap(86, 86, 86)
                         .addGroup(pnlDatosClienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblIdentificacion)
                             .addComponent(lblTelefono)
@@ -433,7 +451,11 @@ private final ClienteTableModel modeloTabla = new ClienteTableModel();
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlConsultaClientes.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(51, 51, 51), 1, true), "Consultar clientes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 16))); // NOI18N
+        pnlConsultaClientes.setBackground(new java.awt.Color(244, 246, 249));
+        pnlConsultaClientes.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(20, 46, 72), 2, true), "Consultar clientes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 16), new java.awt.Color(15, 44, 89))); // NOI18N
+        pnlConsultaClientes.setForeground(new java.awt.Color(244, 246, 249));
+
+        txtBuscar.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(15, 44, 89)));
 
         btnVerTodos.setBackground(new java.awt.Color(48, 48, 50));
         btnVerTodos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -446,6 +468,8 @@ private final ClienteTableModel modeloTabla = new ClienteTableModel();
         btnBuscar.setText("Buscar");
         btnBuscar.setPreferredSize(new java.awt.Dimension(80, 27));
 
+        tblClientes.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        tblClientes.setForeground(new java.awt.Color(102, 102, 102));
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -466,15 +490,13 @@ private final ClienteTableModel modeloTabla = new ClienteTableModel();
             pnlConsultaClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlConsultaClientesLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(pnlConsultaClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(spClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
-                    .addGroup(pnlConsultaClientesLayout.createSequentialGroup()
-                        .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnVerTodos)))
+                .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 183, Short.MAX_VALUE)
+                .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnVerTodos)
                 .addContainerGap())
+            .addComponent(spClientes, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         pnlConsultaClientesLayout.setVerticalGroup(
             pnlConsultaClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
