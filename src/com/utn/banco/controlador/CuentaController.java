@@ -6,11 +6,13 @@
 package com.utn.banco.controlador;
 import com.utn.banco.dao.CuentaDAO;
 import com.utn.banco.dao.ClienteDAO;
+import com.utn.banco.dto.ClienteComboDTO;
 import com.utn.banco.modelo.Cuenta;
 import com.utn.banco.modelo.Cliente;
 import com.utn.banco.util.BancoException;
 import com.utn.banco.util.ErrorSqlUtil;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 /**
  *
@@ -21,17 +23,25 @@ public class CuentaController {
  private final ClienteDAO clienteDAO = new ClienteDAO();
 
     // Consultar los clientes disponibles
-    public List<Cliente> listarClientes()
+    public List<ClienteComboDTO> listarClientesParaCombo()
             throws BancoException {
-
         try {
-            return clienteDAO.listar("");
+                List<Cliente> clientes = clienteDAO.listar("");
+                List<ClienteComboDTO> opciones = new ArrayList<>();
 
-        } catch (SQLException e) {
+                for (Cliente cliente : clientes) {
 
-            throw new BancoException(
-                    ErrorSqlUtil.traducir(e), e
-            );
+                    opciones.add(
+                        new ClienteComboDTO(
+                            cliente.getIdCliente(),
+                            cliente.getIdentificacion(),
+                            cliente.getNombre()
+                        )
+                    );
+                }
+                return opciones;
+            } catch (SQLException e) {
+                throw new BancoException(ErrorSqlUtil.traducir(e), e);
         }
     }
 
