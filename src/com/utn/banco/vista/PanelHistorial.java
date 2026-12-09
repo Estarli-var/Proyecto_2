@@ -4,18 +4,143 @@
  */
 package com.utn.banco.vista;
 
+import com.utn.banco.controlador.HistorialController;
+import com.utn.banco.dto.CuentaComboDTO;
+import com.utn.banco.util.BancoException;
+import java.util.List;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author estar
  */
 public class PanelHistorial extends javax.swing.JPanel {
+private final HistorialController controlador =
+        new HistorialController();
 
+private final MovimientoTableModel modeloTabla =
+        new MovimientoTableModel();
     /**
-     * Creates new form PanelHistorial
+     * Creates new form PanelCuentas
      */
     public PanelHistorial() {
         initComponents();
+
+    configurarTabla();
+    cargarCuentasCombo();
     }
+    
+    private void consultarMovimientos() {
+
+    CuentaComboDTO seleccionada =
+            (CuentaComboDTO) cmbCuenta.getSelectedItem();
+
+    if (seleccionada == null) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Debe seleccionar una cuenta.",
+                "Atención",
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        return;
+    }
+
+    // Si selecciona todas las cuentas, enviar cadena vacía
+    String numeroCuenta =
+            seleccionada.esTodasLasCuentas()
+            ? ""
+            : seleccionada.getNumeroCuenta();
+
+    try {
+
+        // Consultar mediante el controlador
+        modeloTabla.setDatos(
+                controlador.consultar(numeroCuenta)
+        );
+
+        int cantidad = modeloTabla.getRowCount();
+
+        lblResultado.setText(
+                "Movimientos encontrados: " + cantidad
+        );
+
+        lblFiltroCliente.setText(
+                seleccionada.esTodasLasCuentas()
+                ? "Mostrando todos los movimientos."
+                : "Cuenta consultada: "
+                    + seleccionada.toString()
+        );
+
+    } catch (BancoException e) {
+
+        modeloTabla.setDatos(null);
+
+        lblResultado.setText(
+                "No se pudieron consultar los movimientos."
+        );
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al consultar los movimientos.\n"
+                + e.getMessage(),
+                "Error de consulta",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+    private void cargarCuentasCombo() {
+
+    try {
+
+        cmbCuenta.removeAllItems();
+
+        List<CuentaComboDTO> cuentas =
+                controlador.listarCuentasParaCombo();
+
+        for (CuentaComboDTO cuenta : cuentas) {
+            cmbCuenta.addItem(cuenta);
+        }
+
+        if (cmbCuenta.getItemCount() > 0) {
+            cmbCuenta.setSelectedIndex(0);
+        }
+
+        lblResultado.setText(
+                "Cuentas disponibles: "
+                + (cmbCuenta.getItemCount() - 1)
+        );
+
+    } catch (BancoException e) {
+
+        lblResultado.setText(
+                "Error al cargar las cuentas."
+        );
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No se pudieron cargar las cuentas.\n"
+                + e.getMessage(),
+                "Error de consulta",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+    private void configurarTabla() {
+        // Conectar nuestro modelo personalizado
+        tblHistorial.setModel(modeloTabla);
+
+    }
+    public void recargar() {
+
+    cargarCuentasCombo();
+
+    if (cmbCuenta.getSelectedItem() != null) {
+        consultarMovimientos();
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -26,19 +151,191 @@ public class PanelHistorial extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlCabecera = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        lblSubtitulo = new javax.swing.JLabel();
+        pnlFiltro = new javax.swing.JPanel();
+        btnConsultar = new javax.swing.JButton();
+        cmbCuenta = new javax.swing.JComboBox<>();
+        lblCuenta = new javax.swing.JLabel();
+        lblResultado = new javax.swing.JLabel();
+        pnlResultados = new javax.swing.JPanel();
+        lblFiltroCliente = new javax.swing.JLabel();
+        scrHistorial = new javax.swing.JScrollPane();
+        tblHistorial = new javax.swing.JTable();
+
+        setBackground(new java.awt.Color(240, 243, 246));
+
+        pnlCabecera.setBackground(new java.awt.Color(15, 61, 107));
+
+        lblTitulo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/utn/banco/icono/banca-en-linea.png"))); // NOI18N
+        lblTitulo.setText("Historial de movimientos");
+        lblTitulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        lblTitulo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+
+        lblSubtitulo.setText("Sistema de gestión bancaria · Consulta de transacciones");
+        lblSubtitulo.setToolTipText("");
+
+        javax.swing.GroupLayout pnlCabeceraLayout = new javax.swing.GroupLayout(pnlCabecera);
+        pnlCabecera.setLayout(pnlCabeceraLayout);
+        pnlCabeceraLayout.setHorizontalGroup(
+            pnlCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCabeceraLayout.createSequentialGroup()
+                .addGroup(pnlCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTitulo)
+                    .addComponent(lblSubtitulo))
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        pnlCabeceraLayout.setVerticalGroup(
+            pnlCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCabeceraLayout.createSequentialGroup()
+                .addComponent(lblTitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblSubtitulo)
+                .addContainerGap())
+        );
+
+        pnlFiltro.setBackground(new java.awt.Color(240, 245, 252));
+        pnlFiltro.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(102, 102, 102), 1, true), "Consultar movimientos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(15, 61, 107))); // NOI18N
+
+        btnConsultar.setBackground(new java.awt.Color(30, 96, 145));
+        btnConsultar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultar.setText("Consultar");
+        btnConsultar.addActionListener(this::btnConsultarActionPerformed);
+
+        cmbCuenta.setToolTipText("");
+
+        lblCuenta.setBackground(new java.awt.Color(25, 30, 40));
+        lblCuenta.setForeground(new java.awt.Color(25, 30, 40));
+        lblCuenta.setText("Cuenta bancaria:");
+
+        lblResultado.setBackground(new java.awt.Color(25, 30, 40));
+        lblResultado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblResultado.setForeground(new java.awt.Color(25, 30, 40));
+        lblResultado.setText("Listo para gestionar cuentas.");
+
+        javax.swing.GroupLayout pnlFiltroLayout = new javax.swing.GroupLayout(pnlFiltro);
+        pnlFiltro.setLayout(pnlFiltroLayout);
+        pnlFiltroLayout.setHorizontalGroup(
+            pnlFiltroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFiltroLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlFiltroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlFiltroLayout.createSequentialGroup()
+                        .addComponent(lblCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResultado))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlFiltroLayout.setVerticalGroup(
+            pnlFiltroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFiltroLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(pnlFiltroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnConsultar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addComponent(lblResultado))
+        );
+
+        pnlResultados.setBackground(new java.awt.Color(240, 245, 252));
+        pnlResultados.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(102, 102, 102), 1, true), "Movimientos registrados", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(15, 61, 107))); // NOI18N
+
+        lblFiltroCliente.setBackground(new java.awt.Color(25, 30, 40));
+        lblFiltroCliente.setForeground(new java.awt.Color(25, 30, 40));
+        lblFiltroCliente.setText("Seleccione una cuenta para consultar.");
+
+        scrHistorial.setBackground(new java.awt.Color(15, 61, 107));
+
+        tblHistorial.setBackground(new java.awt.Color(255, 255, 255));
+        tblHistorial.setForeground(new java.awt.Color(25, 30, 40));
+        tblHistorial.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Fecha", "Tipo", "Origen", "Destino", "Monto", "Estado", "Detalle"
+            }
+        ));
+        tblHistorial.setFillsViewportHeight(true);
+        tblHistorial.setSelectionBackground(new java.awt.Color(215, 232, 250));
+        tblHistorial.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblHistorial.setShowGrid(false);
+        scrHistorial.setViewportView(tblHistorial);
+
+        javax.swing.GroupLayout pnlResultadosLayout = new javax.swing.GroupLayout(pnlResultados);
+        pnlResultados.setLayout(pnlResultadosLayout);
+        pnlResultadosLayout.setHorizontalGroup(
+            pnlResultadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlResultadosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlResultadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 719, Short.MAX_VALUE)
+                    .addGroup(pnlResultadosLayout.createSequentialGroup()
+                        .addComponent(lblFiltroCliente)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        pnlResultadosLayout.setVerticalGroup(
+            pnlResultadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlResultadosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblFiltroCliente)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 204, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pnlCabecera, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlFiltro, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlResultados, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlCabecera, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24)
+                .addComponent(pnlFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(pnlResultados, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarActionPerformed
+         consultarMovimientos();
+    }//GEN-LAST:event_btnConsultarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnConsultar;
+    private javax.swing.JComboBox<CuentaComboDTO> cmbCuenta;
+    private javax.swing.JLabel lblCuenta;
+    private javax.swing.JLabel lblFiltroCliente;
+    private javax.swing.JLabel lblResultado;
+    private javax.swing.JLabel lblSubtitulo;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel pnlCabecera;
+    private javax.swing.JPanel pnlFiltro;
+    private javax.swing.JPanel pnlResultados;
+    private javax.swing.JScrollPane scrHistorial;
+    private javax.swing.JTable tblHistorial;
     // End of variables declaration//GEN-END:variables
 }

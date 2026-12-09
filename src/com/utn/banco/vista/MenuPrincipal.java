@@ -16,8 +16,42 @@ public class MenuPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTarjetaClientes();
         configurarTarjetaCuentas();
-
+         configurarTarjetaHistorial();
     }
+    
+    private void configurarTarjetaHistorial() {
+
+        java.awt.event.MouseAdapter evento =
+                new java.awt.event.MouseAdapter() {
+
+            @Override
+            public void mouseClicked(
+                    java.awt.event.MouseEvent evt) {
+
+                pnlHistorialMouseClicked();
+            }
+        };
+
+        // Registrar evento en la tarjeta
+        pnlHistorial.addMouseListener(evento);
+
+        // Registrar evento en sus componentes internos
+        lblIconoHistorial.addMouseListener(evento);
+        lblTituloHistorial.addMouseListener(evento);
+        lblDescripcionHistorial.addMouseListener(evento);
+
+        // Cambiar cursor
+        java.awt.Cursor cursor =
+                new java.awt.Cursor(
+                        java.awt.Cursor.HAND_CURSOR
+                );
+
+        pnlHistorial.setCursor(cursor);
+        lblIconoHistorial.setCursor(cursor);
+        lblTituloHistorial.setCursor(cursor);
+        lblDescripcionHistorial.setCursor(cursor);
+    }
+
     private void configurarTarjetaCuentas() {
 
         java.awt.event.MouseAdapter evento =
@@ -391,7 +425,10 @@ public class MenuPrincipal extends javax.swing.JFrame {
     ventana.setLocationRelativeTo(this);
     ventana.setVisible(true);
 }
-
+    private void pnlHistorialMouseClicked() {
+    abrirVentanaModal("Historial de movimientos",new PanelHistorial()
+    );
+}
     private void pnlClientesMouseClicked() {
         abrirVentanaModal("Gestión de clientes",new PanelClientes());
     }
@@ -402,6 +439,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private void pnlCuentasMouseClicked() {
         abrirVentanaModal("Gestión de cuentas",new PanelCuentas()
     );
+        
 }
     /**
      * @param args the command line arguments
