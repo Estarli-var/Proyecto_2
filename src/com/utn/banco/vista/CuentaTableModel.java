@@ -105,11 +105,13 @@ public class CuentaTableModel extends AbstractTableModel {
         }
     }
 
-    // para Construir el nombre del propietario
+// para Construir el nombre del propietario
     private String obtenerPropietario(Cuenta cuenta) {
-
         String nombre = cuenta.getNombrePropietario();
         String identificacion = cuenta.getIdentificacionPropietario();
+
+        nombre = (nombre != null && !nombre.isBlank()) ? nombre.trim() : null;
+        identificacion = (identificacion != null && !identificacion.isBlank()) ? identificacion.trim() : null;
 
         if (nombre == null && identificacion == null) {
             return "—";
@@ -125,7 +127,7 @@ public class CuentaTableModel extends AbstractTableModel {
 
         return nombre + " (" + identificacion + ")";
     }
-
+    
     // para que Las celdas no puedan editarse directamente
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
